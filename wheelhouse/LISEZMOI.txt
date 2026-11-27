@@ -1,0 +1,19 @@
+Dépôt local de paquets Python (« wheelhouse ») pour AgendaCampus
+================================================================
+
+Ce dossier contient toutes les dépendances du projet, pour Windows 64 bits
+et Python 3.11, 3.12, 3.13 ou 3.14. Il permet d'installer le projet SANS
+connexion Internet, par exemple en salle LAB1.
+
+Utilisation (dans le dossier agendacampus, environnement virtuel activé) :
+
+    pip install --no-index --find-links=..\wheelhouse -r requirements.txt
+
+et, seulement si vous utilisez PostgreSQL sans Docker :
+
+    pip install --no-index --find-links=..\wheelhouse -r requirements-postgres.txt
+
+Pour reconstituer ce dossier sur une machine connectée (autre système ou autre
+version de Python) :
+
+    pip download -r requirements.txt -r requirements-postgres.txt -d wheelhouse

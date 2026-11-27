@@ -1,0 +1,21 @@
+Compléments de la séance 4
+==========================
+
+Copiez le contenu de ce dossier dans votre projet agendacampus, en acceptant
+de remplacer les fichiers existants. ATTENTION : models.py ajoute la table
+utilisateur et la colonne organisateur_id ; arrêtez le serveur et supprimez
+agendacampus.db avant de relancer (avec Docker : docker compose down -v).
+
+  requirements.txt                 ajoute itsdangerous (session), pytest et httpx2 (tests)
+  app/config.py                    ajoute SECRET_KEY
+  app/models.py                    table utilisateur, organisateur d'un événement
+  app/services.py                  creer_evenement() enregistre l'organisateur
+  app/securite.py                  hachage des mots de passe, utilisateur connecté (partie B)
+  app/routers/auth.py              création de compte, connexion, déconnexion
+  app/templates/connexion.html, compte_form.html
+  app/static/js/inscription.js     inscription sans rechargement (partie D)
+  tests/                           tests automatisés (partie F)
+  compose.yaml, .env.example       ajoutent SECRET_KEY
+
+Puis réinstallez les dépendances :
+  pip install --no-index --find-links=..\wheelhouse -r requirements.txt

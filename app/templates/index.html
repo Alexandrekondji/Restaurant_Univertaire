@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block titre %}
+Accueil - Restaurant UAC
+{% endblock %}
+
+{% block contenu %}
+
+<section class="presentation">
+    <h1>Service de restauration de l'UAC</h1>
+    <p>Nous vous offrons une diversité culinaire.</p>
+</section>
+
+<section class="menus" id="menus">
+
+    <h2>Nos menus de la semaine</h2>
+
+    {% for jour in jours %}
+
+    <div class="jour">
+        <h3>{{ jour }}</h3>
+
+        <div class="liste-plats">
+
+            {% for plat in menus[jour] %}
+
+            <a href="/plats/{{ jour | lower }}/{{ plat.id }}"
+               class="lien-plat">
+
+                <div class="carte-plat">
+                    <div class="image-plat">
+                        <span>Photo du plat</span>
+                    </div>
+
+                    <h4>{{ plat.nom }}</h4>
+                    <p>{{ plat.description }}</p>
+
+                    <span class="voir-detail">Voir le détail →</span>
+                </div>
+
+            </a>
+
+            {% else %}
+
+            <p>Aucun plat disponible pour ce jour.</p>
+
+            {% endfor %}
+
+        </div>
+    </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

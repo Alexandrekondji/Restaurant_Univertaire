@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block titre %}
+{{ plat.nom }} - Restaurant UAC
+{% endblock %}
+
+{% block contenu %}
+
+<section class="detail-plat">
+
+    <a href="/" class="retour">← Retour aux menus</a>
+
+    <h1>{{ plat.nom }}</h1>
+
+    <p><strong>Jour :</strong> {{ plat.jour }}</p>
+
+    <div class="image-plat">
+        Photo du plat
+    </div>
+
+    <h2>Description</h2>
+    <p>{{ plat.description }}</p>
+
+    <h2>Disponibilité</h2>
+    <p>{{ plat.disponibilite }}</p>
+
+    <button type="button" disabled>
+        Commander prochainement
+    </button>
+
+</section>
+
+{% endblock %}
