@@ -1,32 +1,67 @@
+
 {% extends "base.html" %}
 
 {% block titre %}
-{{ plat.nom }} - Restaurant UAC
+Détail - {{ plat.nom }} | Restaurant UAC
 {% endblock %}
 
 {% block contenu %}
 
 <section class="detail-plat">
 
-    <a href="/" class="retour">← Retour aux menus</a>
-
     <h1>{{ plat.nom }}</h1>
 
-    <p><strong>Jour :</strong> {{ plat.jour }}</p>
-
-    <div class="image-plat">
-        Photo du plat
+    <div class="image-detail">
+        <span>Photo du plat</span>
     </div>
 
-    <h2>Description</h2>
-    <p>{{ plat.description }}</p>
+    <div class="informations-plat">
+        <h2>Description</h2>
+        <p>{{ plat.description }}</p>
 
-    <h2>Disponibilité</h2>
-    <p>{{ plat.disponibilite }}</p>
+        <p><strong>Jour :</strong> {{ plat.jour }}</p>
 
-    <button type="button" disabled>
-        Commander prochainement
-    </button>
+        <p><strong>Prix :</strong> {{ plat.prix }} FCFA</p>
+
+        <p><strong>Stock disponible :</strong> {{ plat.stock }}</p>
+    </div>
+
+    {% if request.query_params.get("commande") == "success" %}
+        <p class="message-succes">
+            Votre commande a été enregistrée avec succès !
+        </p>
+    {% endif %}
+
+    {% if plat.stock > 0 %}
+        <div class="formulaire-commande">
+            <h2>Passer une commande</h2>
+
+            <form
+                action="/plats/{{ plat.jour | lower }}/{{ plat.id }}/commander"
+                method="post"
+            >
+                <label for="quantite">Quantité souhaitée :</label>
+
+                <input
+                    type="number"
+                    id="quantite"
+                    name="quantite"
+                    min="1"
+                    max="{{ plat.stock }}"
+                    value="1"
+                    required
+                >
+
+                <button type="submit" class="bouton">
+                    Commander
+                </button>
+            </form>
+        </div>
+    {% else %}
+        <p>Ce plat est actuellement en rupture de stock.</p>
+    {% endif %}
+
+    <a href="/" class="bouton-retour">Retour aux menus</a>
 
 </section>
 

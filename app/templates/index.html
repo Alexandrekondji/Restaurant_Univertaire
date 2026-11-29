@@ -11,6 +11,11 @@ Accueil - Restaurant UAC
     <h1>Service de restauration de l'UAC</h1>
     <p>Nous vous offrons une diversité culinaire.</p>
 </section>
+{% if utilisateur and utilisateur.role == "admin" %}
+    <a href="/admin" class="bouton-admin">
+        Accéder à l'administration
+    </a>
+{% endif %}
 
 <section class="menus" id="menus">
 

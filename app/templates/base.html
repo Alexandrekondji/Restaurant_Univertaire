@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block titre %}{{ NOM_APPLICATION }}{% endblock %}</title>
-    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}?v=2">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}?v=4">
 </head>
 <body>
 
@@ -16,7 +17,17 @@
 
             <nav>
                 <a href="#menus">Nos menus</a>
-                <a href="/connexion">se connecter</a>
+
+                {% if request.session.get("utilisateur_id") %}
+                    <form action="/deconnexion" method="post">
+                        <button type="submit" class="lien-navigation">
+                            Se déconnecter
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="/connexion">Se connecter</a>
+                    <a href="/compte/creer">Créer un compte</a>
+                {% endif %}
             </nav>
         </div>
     </header>

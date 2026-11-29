@@ -5,11 +5,13 @@ from fastapi import APIRouter, Depends, Form, Request, status
 from fastapi.responses import RedirectResponse
 from sqlmodel import Session, select
 
+
 from app.database import get_session
 from app.models import Utilisateur
 from app.schemas import MOTIF_EMAIL
 from app.securite import authentifier, hacher_mot_de_passe
 from app.templating import templates
+
 
 router = APIRouter(include_in_schema=False)
 
@@ -87,3 +89,4 @@ def connexion(
 def deconnexion(request: Request):
     request.session.clear()
     return RedirectResponse("/", status.HTTP_303_SEE_OTHER)
+

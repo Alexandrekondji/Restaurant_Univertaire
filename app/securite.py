@@ -24,17 +24,34 @@ def hacher_mot_de_passe(mot_de_passe: str) -> str:
     return f"pbkdf2_sha256${ITERATIONS}${sel}${empreinte.hex()}"
 
 
-def verifier_mot_de_passe(mot_de_passe: str, hachage: str) -> bool:
-    """Vérifie un mot de passe saisi contre le hachage enregistré.
 
-    TODO (partie B) :
-      1. découper le hachage en ses 4 parties (séparateur « $ ») ;
-         si le format est invalide, renvoyer False
-      2. recalculer l'empreinte du mot de passe saisi avec le MÊME sel et le
-         MÊME nombre d'itérations
-      3. comparer avec hmac.compare_digest() (et non avec ==)
-    """
-    raise NotImplementedError
+def verifier_mot_de_passe(mot_de_passe: str, hachage: str) -> bool:
+    """Vérifie un mot de passe avec son hachage enregistré."""
+
+    try:
+        algorithme, iterations, sel, empreinte = hachage.split("$")
+
+        if algorithme != "pbkdf2_sha256":
+            return False
+
+
+        iterations = int(iterations)
+
+        empreinte_calculee = hashlib.pbkdf2_hmac(
+            "sha256",
+            mot_de_passe.encode(),
+            bytes.fromhex(sel),
+            iterations
+        )
+
+        return hmac.compare_digest(
+            empreinte_calculee.hex(),
+            empreinte
+        )
+
+    except (ValueError, TypeError):
+        return False
+
 
 
 def authentifier(session: Session, email: str, mot_de_passe: str) -> Utilisateur | None:
@@ -55,4 +72,18 @@ def utilisateur_requis(utilisateur: Utilisateur | None = Depends(utilisateur_opt
     """Pour l'API : 401 si personne n'est connecté."""
     if utilisateur is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, detail="Authentification requise")
+    return utilisateur
+
+
+def administrateur_requis(
+    utilisateur: Utilisateur = Depends(utilisateur_requis)
+) -> Utilisateur:
+    """Autorise uniquement les utilisateurs ayant le rôle administrateur."""
+
+    if utilisateur.role != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Accès réservé à l'administrateur"
+        )
+
     return utilisateur

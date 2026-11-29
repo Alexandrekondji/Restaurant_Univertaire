@@ -1,16 +1,23 @@
-"""Configuration de l'application, lue dans les variables d'environnement.
 
-Principe : le code ne change pas d'un environnement à l'autre (poste de
-l'étudiant, conteneur Docker, serveur) ; seule la configuration change.
-"""
+"""Configuration de l'application."""
 import os
+from dotenv import load_dotenv
 
-# Base de données : SQLite par défaut (aucune installation nécessaire),
-# PostgreSQL quand on lance l'application avec docker compose.
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./agendacampus.db")
+load_dotenv()
 
-# Clé utilisée pour signer le cookie de session (séance 4).
-# En production, elle DOIT être fournie par l'environnement.
-SECRET_KEY = os.getenv("SECRET_KEY", "cle-de-developpement-a-changer")
+# Base de données
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./restaurantu.db")
 
-NOM_APPLICATION = "AgendaCampus"
+# Sécurité des sessions
+SECRET_KEY = os.getenv(
+    "SECRET_KEY",
+    "cle-de-developpement-a-changer"
+)
+
+# Nom de l'application
+NOM_APPLICATION = "Restaurant Universitaire UAC"
+
+# Configuration du premier administrateur
+ADMIN_NOM = os.getenv("ADMIN_NOM", "Administrateur")
+ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")

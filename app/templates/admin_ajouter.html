@@ -1,0 +1,69 @@
+
+{% extends "base.html" %}
+
+{% block titre %}
+Ajouter un plat | Restaurant UAC
+{% endblock %}
+
+{% block contenu %}
+
+<section class="administration">
+
+    <h1>Ajouter un nouveau plat</h1>
+
+    <form action="/admin/plats/ajouter" method="post" class="formulaire-admin">
+
+        <div class="champ">
+            <label for="nom">Nom du plat</label>
+            <input type="text" id="nom" name="nom" maxlength="120" required>
+        </div>
+
+        <div class="champ">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" maxlength="2000"></textarea>
+        </div>
+
+        <div class="champ">
+            <label for="jour">Jour de disponibilité</label>
+            <select id="jour" name="jour" required>
+                <option value="">Choisir un jour</option>
+                <option value="Lundi">Lundi</option>
+                <option value="Mardi">Mardi</option>
+                <option value="Mercredi">Mercredi</option>
+                <option value="Jeudi">Jeudi</option>
+                <option value="Vendredi">Vendredi</option>
+            </select>
+        </div>
+
+        <div class="champ">
+            <label for="prix">Prix (FCFA)</label>
+            <input type="number" id="prix" name="prix" min="1" step="1" required>
+        </div>
+
+        <div class="champ">
+            <label for="stock">Stock disponible</label>
+            <input type="number" id="stock" name="stock" min="0" step="1" required>
+        </div>
+
+        <div class="champ">
+            <label for="categorie">Catégorie</label>
+            <select id="categorie" name="categorie" required>
+                <option value="">Choisir une catégorie</option>
+                <option value="dejeuner">Déjeuner (fermeture à 10h)</option>
+                <option value="autre">Autre (fermeture à 18h)</option>
+            </select>
+        </div>
+
+        <button type="submit" class="bouton">
+            Enregistrer le plat
+        </button>
+
+        <a href="/admin" class="bouton-retour">
+            Annuler
+        </a>
+
+    </form>
+
+</section>
+
+{% endblock %}

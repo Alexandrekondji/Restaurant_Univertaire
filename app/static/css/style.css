@@ -205,14 +205,14 @@ footer {
 label { display: block; font-weight: 600; margin-bottom: .25rem; }
 input, textarea {
   width: 100%; font: inherit; padding: .6rem .7rem;
-  border: 1px solid var(--c-bordure); border-radius: 6px; background: #fff;
+  border: 2px solid var(--c-bordure) #301c1c; border-radius: 6px; background: #fff;
 }
 input[aria-invalid="true"] { border-color: var(--c-erreur); }
 .erreur { color: var(--c-erreur); font-size: .9rem; margin: .25rem 0 0; }
 
 .bouton {
   display: inline-block; font: inherit; font-weight: 600; cursor: pointer;
-  background: var(--c-primaire); color: #fff; border: 0; border-radius: 8px;
+  background: var(--c-primaire); color: #251212; border: 3; border-radius: 8px;
   padding: .6rem 1.1rem; text-decoration: none;
 }
 .bouton:hover { filter: brightness(1.15); }
@@ -221,3 +221,429 @@ input[aria-invalid="true"] { border-color: var(--c-erreur); }
 .alerte { padding: .75rem 1rem; border-radius: 8px; }
 .alerte--succes { background: #e8f5e9; color: var(--c-succes); }
 .alerte--erreur { background: #fbe4e1; color: var(--c-erreur); }
+
+/* PAGE DE CREATION DE COMPTE */
+
+.panneau {
+    background: var(--blanc);
+    border: 1px solid #d5dce5;
+    border-radius: 10px;
+    padding: 25px;
+    margin: 30px auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.panneau--etroit {
+    max-width: 600px;
+}
+
+.panneau h1 {
+    color: var(--bleu);
+    text-align: center;
+    margin-top: 30px;
+}
+
+.champ {
+    margin-bottom: 18px;
+}
+
+.champ label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.champ input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #301c1c;
+    border-radius: 6px;
+}
+
+.bouton {
+    background: var(--bleu);
+    color: var(--blanc);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.bouton:hover {
+    opacity: 0.9;
+}
+
+/* BOUTON DE DECONNEXION */
+
+nav form {
+    margin: 0;
+}
+
+.lien-navigation {
+    background: none;
+    border: none;
+    color: var(--blanc);
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.lien-navigation:hover {
+    text-decoration: underline;
+}
+
+
+/* ==================================
+   PANNEAU D'ADMINISTRATION
+================================== */
+
+.administration {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 30px 20px;
+}
+
+.administration h1 {
+    color: var(--bleu);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.administration > p {
+    color: #666;
+    margin-bottom: 35px;
+}
+
+.administration h2 {
+    color: var(--bleu);
+    border-bottom: 2px solid var(--bleu);
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+.liste-plats-admin {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.plat-admin {
+    background: var(--blanc);
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e1e5eb;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.plat-admin:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.13);
+}
+
+.plat-admin h3 {
+    color: var(--bleu);
+    margin-top: 0;
+    font-size: 19px;
+}
+
+.plat-admin p {
+    color: #555;
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+.administration .bouton-retour {
+    display: inline-block;
+    margin-top: 30px;
+    background: var(--bleu);
+    color: var(--blanc);
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .liste-plats-admin {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .liste-plats-admin {
+        grid-template-columns: 1fr;
+    }
+
+    .administration h1 {
+        font-size: 24px;
+    }
+}
+
+
+/* =====================================
+   FORMULAIRES D'ADMINISTRATION
+===================================== */
+
+.administration {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 30px 20px;
+}
+
+.administration h1 {
+    color: var(--bleu);
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+/* Formulaire */
+
+.formulaire-admin {
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 30px;
+    background: var(--blanc);
+    border: 1px solid #d5dce5;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.formulaire-admin .champ {
+    margin-bottom: 20px;
+}
+
+.formulaire-admin label {
+    display: block;
+    color: var(--bleu);
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.formulaire-admin input,
+.formulaire-admin textarea,
+.formulaire-admin select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    color: var(--texte);
+    background: #fff;
+    border: 1px solid #cbd3df;
+    border-radius: 7px;
+    outline: none;
+}
+
+.formulaire-admin textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.formulaire-admin input:focus,
+.formulaire-admin textarea:focus,
+.formulaire-admin select:focus {
+    border-color: var(--bleu);
+    box-shadow: 0 0 0 3px rgba(23, 54, 93, 0.12);
+}
+
+/* Boutons */
+
+.formulaire-admin .bouton {
+    display: inline-block;
+    background: var(--bleu);
+    color: var(--blanc);
+    border: none;
+    padding: 13px 22px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.formulaire-admin .bouton:hover {
+    background: #244c78;
+}
+
+.formulaire-admin .bouton-retour {
+    display: inline-block;
+    margin-left: 10px;
+    color: var(--bleu);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 600px) {
+    .administration {
+        padding: 20px 15px;
+    }
+
+    .formulaire-admin {
+        padding: 20px 15px;
+    }
+
+    .formulaire-admin .bouton {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .formulaire-admin .bouton-retour {
+        margin-left: 0;
+    }
+}
+
+/* FORMULAIRES D'ADMINISTRATION */
+
+.formulaire-admin {
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 30px;
+    background: var(--blanc);
+    border: 1px solid #e1e5eb;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.formulaire-admin .champ {
+    margin-bottom: 20px;
+}
+
+.formulaire-admin label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--bleu);
+    font-weight: bold;
+}
+
+.formulaire-admin input,
+.formulaire-admin textarea,
+.formulaire-admin select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd3df;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+.formulaire-admin textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.formulaire-admin input:focus,
+.formulaire-admin textarea:focus,
+.formulaire-admin select:focus {
+    border-color: var(--bleu);
+    box-shadow: 0 0 0 3px rgba(23, 54, 93, 0.12);
+}
+
+.formulaire-admin .bouton {
+    display: inline-block;
+    padding: 12px 20px;
+    background: var(--bleu);
+    color: var(--blanc);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.formulaire-admin .bouton:hover {
+    background: #102744;
+}
+
+.formulaire-admin .bouton-retour {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 12px 20px;
+    background: #e9edf2;
+    color: var(--bleu);
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .formulaire-admin {
+        padding: 20px;
+        margin: 20px 10px;
+    }
+}
+
+/* BOUTON MODIFIER UN PLAT */
+
+.bouton-modifier {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 18px;
+    background: #e6a23c;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.bouton-modifier:hover {
+    background: #c88720;
+}
+
+/* BOUTON SUPPRIMER UN PLAT */
+
+.bouton-supprimer {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 18px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.bouton-supprimer:hover {
+    background: #b02a37;
+}
+
+/* BOUTON AJOUTER UN PLAT */
+
+.bouton-ajouter {
+    display: inline-block;
+    margin: 10px 0 30px;
+    padding: 12px 20px;
+    background: #198754;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.bouton-ajouter:hover {
+    background: #146c43;
+}
+
+/* LIEN VERS L'ADMINISTRATION */
+
+.bouton-admin {
+    display: inline-block;
+    margin: 15px 0 25px;
+    padding: 12px 20px;
+    background: var(--bleu);
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.bouton-admin:hover {
+    background: #102744;
+}

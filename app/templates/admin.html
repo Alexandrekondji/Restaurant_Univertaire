@@ -1,0 +1,72 @@
+
+{% extends "base.html" %}
+
+{% block titre %}
+Administration | Restaurant UAC
+{% endblock %}
+
+{% block contenu %}
+
+<section class="administration">
+
+    <h1>Panneau d'administration</h1>
+
+    <p>
+        Bienvenue {{ administrateur.nom }}.
+        Gérez ici les plats du restaurant universitaire.
+    </p>
+    <a href="/admin/plats/ajouter" class="bouton-ajouter">
+        + Ajouter un plat
+    </a>
+
+    <h2>Liste des plats</h2>
+
+    {% if plats %}
+
+    <div class="liste-plats-admin">
+
+        {% for plat in plats %}
+
+        <article class="plat-admin">
+
+            <h3>{{ plat.nom }}</h3>
+
+            <p><strong>Jour :</strong> {{ plat.jour }}</p>
+
+            <p><strong>Prix :</strong> {{ plat.prix }} FCFA</p>
+
+            <p><strong>Stock :</strong> {{ plat.stock }}</p>
+
+            <p><strong>Catégorie :</strong> {{ plat.categorie }}</p>
+            <a href="/admin/plats/modifier/{{ plat.id }}" class="bouton-modifier">
+                Modifier
+            </a>
+            <form
+                action="/admin/plats/supprimer/{{ plat.id }}"
+                method="post"
+                onsubmit="return confirm('Voulez-vous vraiment supprimer ce plat ?');"
+            >
+                <button type="submit" class="bouton-supprimer">
+                    Supprimer
+                </button>
+            </form>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <p>Aucun plat enregistré pour le moment.</p>
+
+    {% endif %}
+
+    <a href="/" class="bouton-retour">
+        Retour à l'accueil
+    </a>
+
+</section>
+
+{% endblock %}
